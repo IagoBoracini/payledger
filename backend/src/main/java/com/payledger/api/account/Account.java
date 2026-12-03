@@ -52,6 +52,17 @@ public class Account {
         return new Account(null, AccountType.SYSTEM);
     }
 
+    public void credit(long amountCents) {
+        this.balanceCents += amountCents;
+    }
+
+    public void debit(long amountCents) {
+        if (type == AccountType.USER && balanceCents < amountCents) {
+            throw new InsufficientFundsException(id);
+        }
+        this.balanceCents -= amountCents;
+    }
+
     public UUID getId() { return id; }
     public UUID getUserId() { return userId; }
     public AccountType getType() { return type; }
