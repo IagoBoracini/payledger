@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: payledger-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/payledger}
+    username: ${DB_USER:payledger}
+    password: ${DB_PASSWORD:payledger}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
