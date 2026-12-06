@@ -37,7 +37,8 @@ class AccountApiIntegrationTest {
 
     private HttpResponse<String> send(String method, String path, String token, String json) throws Exception {
         HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
-                .header("Content-Type", "application/json");
+                .header("Content-Type", "application/json")
+                .header("Idempotency-Key", UUID.randomUUID().toString());
         if (token != null) {
             builder.header("Authorization", "Bearer " + token);
         }
