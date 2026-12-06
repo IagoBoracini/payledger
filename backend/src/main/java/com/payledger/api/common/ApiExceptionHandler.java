@@ -4,6 +4,7 @@ import com.payledger.api.account.AccountNotFoundException;
 import com.payledger.api.account.InsufficientFundsException;
 import com.payledger.api.auth.InvalidCredentialsException;
 import com.payledger.api.auth.UserAlreadyExistsException;
+import com.payledger.api.ledger.IdempotencyConflictException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -46,6 +47,11 @@ public class ApiExceptionHandler {
     ProblemDetail concurrentUpdate(ObjectOptimisticLockingFailureException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
                 "Conflito de atualizacao, tente novamente");
+    }
+
+    @ExceptionHandler(IdempotencyConflictException.class)
+    ProblemDetail idempotencyConflict(IdempotencyConflictException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.valueOf(422), ex.getMessage());
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
