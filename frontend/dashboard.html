@@ -14,12 +14,75 @@
       <button type="button" id="logout" class="ghost">Sair</button>
     </div>
   </header>
+
   <main class="container">
+    <p id="toast" class="message" role="status" hidden></p>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Saldo disponível</h2>
+        <p id="balance" class="balance">...</p>
+        <p class="muted small">ID da sua conta (para receber transferências)</p>
+        <div class="account-row">
+          <code id="account-id">-</code>
+          <button type="button" id="copy-account" class="secondary">Copiar</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Depositar (simulado)</h2>
+        <form id="deposit-form">
+          <label>Valor em reais
+            <input type="text" name="amount" inputmode="decimal" placeholder="0,00" required>
+          </label>
+          <button type="submit" class="primary">Depositar</button>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <h2>Transferir</h2>
+        <form id="transfer-form">
+          <div class="form-row">
+            <label>ID da conta de destino
+              <input type="text" name="toAccountId" autocomplete="off" required>
+            </label>
+            <label>Valor em reais
+              <input type="text" name="amount" inputmode="decimal" placeholder="0,00" required>
+            </label>
+            <label>Descrição (opcional)
+              <input type="text" name="description" maxlength="140">
+            </label>
+          </div>
+          <button type="submit" class="primary">Transferir</button>
+        </form>
+      </section>
+    </div>
+
     <section class="panel">
-      <h1>Bem-vindo</h1>
-      <p>Você está autenticado. Saldo, depósito, transferência e extrato chegam nos próximos passos.</p>
+      <h2>Extrato</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Tipo</th>
+              <th>Descrição</th>
+              <th>Contraparte</th>
+              <th class="right">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="statement-body"></tbody>
+        </table>
+      </div>
+      <p id="statement-empty" class="muted" hidden>Nenhuma movimentação ainda.</p>
+      <div class="pager">
+        <button type="button" id="prev-page" class="secondary">Anterior</button>
+        <span id="page-info" class="muted small"></span>
+        <button type="button" id="next-page" class="secondary">Próxima</button>
+      </div>
     </section>
   </main>
+
   <script type="module" src="js/dashboard.js"></script>
 </body>
 </html>
