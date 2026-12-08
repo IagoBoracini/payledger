@@ -16,7 +16,7 @@ Sistemas financeiros precisam de três garantias que um CRUD comum não oferece:
 
 ## Stack
 
-Java 25 · Spring Boot 4 · Spring Security (JWT) · Spring Data JPA / Hibernate · PostgreSQL 16 · Flyway · JUnit 5 · Testcontainers · Docker Compose · GitHub Actions
+Java 25 · Spring Boot 4 · Spring Security (JWT) · Spring Data JPA / Hibernate · PostgreSQL 16 · Flyway · JUnit 5 · Testcontainers · Docker Compose · GitHub Actions · JavaScript (front-end sem framework)
 
 ## Arquitetura
 
@@ -50,6 +50,7 @@ Cada operação gera **uma transação** com **dois lançamentos** de mesmo valo
 | POST | `/api/auth/login` | não | Devolve o token JWT |
 | GET | `/api/me` | sim | Dados do usuário autenticado |
 | GET | `/api/accounts/me` | sim | Saldo da conta do usuário |
+| GET | `/api/accounts/me/statement` | sim | Extrato paginado (`page` e `size`, máximo de 100 por página) |
 | POST | `/api/accounts/me/deposit` | sim | Depósito simulado |
 | POST | `/api/transfers` | sim | Transferência (exige o cabeçalho `Idempotency-Key`) |
 | GET | `/actuator/health` | não | Health check |
@@ -67,6 +68,19 @@ cd backend
 ```
 
 A API sobe em `http://localhost:8080`. Em qualquer ambiente real, defina `JWT_SECRET` com pelo menos 32 caracteres; o valor padrão serve apenas para desenvolvimento.
+
+### Front-end
+
+O front-end fica em `frontend/` (HTML, CSS e JavaScript puro, sem etapa de build). Com a API rodando, sirva a pasta com o servidor que já vem no JDK:
+
+```bash
+cd frontend
+jwebserver -p 5173
+```
+
+Abra `http://localhost:5173`. A porta 5173 é a origem liberada no CORS da API; para outra origem, defina `CORS_ALLOWED_ORIGINS`. O endereço da API está em `frontend/js/config.js`.
+
+Telas: entrar e criar conta, e o painel com saldo, depósito, transferência (com `Idempotency-Key` gerada na tela, para que um reenvio após falha de rede não duplique a operação) e extrato paginado.
 
 ### Exemplo de uso
 
@@ -100,7 +114,7 @@ cd backend
 ./mvnw verify
 ```
 
-São 28 testes, entre unitários e de integração. Os de integração rodam contra um **PostgreSQL real** iniciado pelo Testcontainers (é preciso ter o Docker aberto). Os mesmos testes rodam no GitHub Actions a cada Pull Request.
+São 35 testes, entre unitários e de integração. Os de integração rodam contra um **PostgreSQL real** iniciado pelo Testcontainers (é preciso ter o Docker aberto). Os mesmos testes rodam no GitHub Actions a cada Pull Request.
 
 Destaques:
 
@@ -124,7 +138,7 @@ Destaques:
 - O depósito é simulado e não tem limite diário.
 - Não há limitação de taxa (rate limiting) nas rotas de login e cadastro.
 - A transferência usa o ID da conta de destino; chaves Pix simuladas ainda não existem.
-- Ainda não há front-end.
+- O token JWT fica no `localStorage` do navegador: é simples, mas ficaria exposto a roubo caso houvesse uma falha de XSS. Por isso os textos vindos da API são inseridos na tela com `textContent`.
 
 ## Roadmap
 
@@ -132,11 +146,12 @@ Destaques:
 - [x] Cadastro, login e API protegida por JWT
 - [x] Idempotência e controle de concorrência
 - [x] Testes automáticos no GitHub Actions
-- [ ] Extrato paginado
+- [x] Extrato paginado
 - [ ] Documentação interativa da API (OpenAPI)
 - [ ] Chaves Pix simuladas
 - [ ] Docker completo e deploy
-- [ ] Front-end em React com TypeScript
+- [x] Front-end em JavaScript puro (login, cadastro, saldo, depósito, transferência e extrato)
+- [ ] Opcional: reescrever o front-end em React com TypeScript
 
 ## Licença
 
