@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayLedger</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1>PayLedger</h1>
+    <p class="subtitle">Carteira digital com Pix simulado</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" class="tab active" data-tab="login" aria-selected="true">Entrar</button>
+      <button type="button" role="tab" class="tab" data-tab="register" aria-selected="false">Criar conta</button>
+    </div>
+
+    <p id="message" class="message" role="alert" hidden></p>
+
+    <form id="login-form">
+      <label>E-mail
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>Senha
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="primary">Entrar</button>
+    </form>
+
+    <form id="register-form" hidden>
+      <label>Nome completo
+        <input type="text" name="name" autocomplete="name" maxlength="120" required>
+      </label>
+      <label>E-mail
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>CPF
+        <input type="text" name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" required>
+      </label>
+      <label>Senha (mínimo de 8 caracteres)
+        <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+      </label>
+      <button type="submit" class="primary">Criar conta</button>
+    </form>
+  </main>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
